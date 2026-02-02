@@ -1,0 +1,28 @@
+{
+  "name": "photo-pic",
+  "version": "1.0.0",
+  "description": "Photo viewer and organizer app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "photo",
+    "viewer"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "heic-convert": "^1.2.4"
+  }
+}
