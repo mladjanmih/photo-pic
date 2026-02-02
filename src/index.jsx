@@ -1,10 +1,16 @@
-const { createRoot } = ReactDOM;
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
+import WelcomeScreen from './components/WelcomeScreen';
+import PhotoViewerScreen from './components/PhotoViewerScreen';
 
-// Import components
-// Note: In a production setup with a build tool, these would be proper ES6 imports
-// For now, we'll load them via script tags in index.html
+const darkTheme = createTheme({
+  palette: {
+    mode: 'dark',
+  },
+});
 
-const App = () => {
+function App() {
   const [images, setImages] = React.useState(null);
   const [currentAlbum, setCurrentAlbum] = React.useState(null);
 
@@ -15,13 +21,11 @@ const App = () => {
 
   const handleAlbumUpdated = (updatedAlbum) => {
     setCurrentAlbum(updatedAlbum);
-    setImages(updatedAlbum.images.length > 0 ? updatedAlbum.images : null);
-    if (updatedAlbum.images.length === 0) {
-      setCurrentAlbum(null);
-    }
+    setImages(updatedAlbum.images || []);
   };
 
-  if (images && images.length > 0) {
+  const showViewer = (images && images.length > 0) || (currentAlbum && Array.isArray(images) && images.length === 0);
+  if (showViewer) {
     return (
       <PhotoViewerScreen
         images={images}
@@ -39,13 +43,18 @@ const App = () => {
         setCurrentAlbum(null);
       }}
       onAlbumSelected={(album) => {
-        setImages(album.images);
+        setImages(album.images || []);
         setCurrentAlbum(album);
       }}
     />
   );
-};
+}
 
 const container = document.getElementById('root');
-const root = createRoot(container);
-root.render(<App />);
+const root = ReactDOM.createRoot(container);
+root.render(
+  <ThemeProvider theme={darkTheme}>
+    <CssBaseline />
+    <App />
+  </ThemeProvider>
+);

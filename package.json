@@ -4,9 +4,10 @@
   "description": "Photo viewer and organizer app",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "dev": "electron .",
-    "build": "electron-builder"
+    "start": "vite build && electron .",
+    "dev": "vite build --watch",
+    "build": "vite build && electron-builder",
+    "build:renderer": "vite build"
   },
   "keywords": [
     "electron",
@@ -17,12 +18,18 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
     "electron": "^28.0.0",
-    "electron-builder": "^24.9.1"
+    "electron-builder": "^24.9.1",
+    "vite": "^5.0.0"
   },
   "dependencies": {
+    "@emotion/react": "^11.11.0",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.18.0",
+    "@mui/material": "^5.15.0",
+    "heic-convert": "^1.2.4",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "heic-convert": "^1.2.4"
+    "react-dom": "^18.2.0"
   }
 }
